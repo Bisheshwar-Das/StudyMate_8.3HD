@@ -128,33 +128,55 @@ StudyMate/
 5. **Access the frontend via the Express routes or EJS templates**
    - Application: `http://localhost:4000`
 
-## Docker Setup
+## Running StudyMate with Docker
 
-1. **Install Docker Desktop**
+This section explains how to run the StudyMate web application using Docker and Docker Compose.
 
-2. **Navigate to the `docker/` folder**
-   ```bash
-   cd docker/
-   ```
+### 1. Build the Docker images
 
-3. **Build Docker images**
-   ```bash
-   docker-compose build
-   ```
+Open a terminal in the project root (`StudyMate_8.3HD/`) and run:
 
-4. **Run containers**
-   ```bash
-   docker-compose up
-   ```
+```bash
+cd docker
+docker-compose build
+```
 
-5. **Verify backend and MongoDB services are running and accessible**
-   - Backend: `http://localhost:4000`
-   - MongoDB: `localhost:27017`
+### 2. Start the containers
 
-6. **Stop containers**
-   ```bash
-   docker-compose down
-   ```
+```bash
+docker-compose up
+```
+
+This will start two containers:
+- **backend** → Node.js server
+- **mongo** → MongoDB database
+
+### 3. Access the application
+
+- **Root redirect**: http://localhost:3000/
+- **Student API**: http://localhost:3000/api/student
+
+### 4. Example output for /api/student
+
+```json
+{
+  "name": "Bisheshwar (biku) Das",
+  "studentId": "225010182"
+}
+```
+
+### 5. Stop the containers
+
+Press `Ctrl + C` in the terminal where `docker-compose up` is running, then optionally remove containers:
+
+```bash
+docker-compose down
+```
+
+### Notes
+
+- Ensure Docker and Docker Compose are installed.
+- Rebuild the images (`docker-compose build`) if you make any changes to the backend or frontend files.
 
 ## Available Scripts
 
@@ -237,4 +259,3 @@ For questions or issues:
 2. Create a new issue with detailed description
 3. Contact team members via project communication channels
 4. Refer to documentation in `/docs/` folder
-
