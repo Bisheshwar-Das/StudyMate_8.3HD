@@ -14,7 +14,7 @@ app.use(passport.initialize());
 require("./middleware/passport");
 
 // Serve static frontend files
-app.use(express.static(path.join(__dirname, '../frontend/public')));
+app.use(express.static(path.join(__dirname, 'frontend/public')));
 
 // Routes
 const authRoutes = require("./routes/auth");
@@ -25,6 +25,13 @@ const chatRoutes = require("./routes/chat");
 // Redirect root URL to dashboard
 app.get("/", (req, res) => {
   res.redirect("/dashboard.html"); // dashboard.html if user token in locla storage
+});
+
+app.get('/api/student', (req, res) => {
+  res.json({
+    name: "Bisheshwar (biku) Das ",
+    studentId: "225010182"
+  });
 });
 
 app.use("/api/auth", authRoutes);
